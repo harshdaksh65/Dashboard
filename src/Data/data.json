@@ -1,0 +1,32 @@
+[
+    {
+        "Category":"CSPM Executive Dashboard",
+        "widget" : [{
+            "name": "Cloud Accounts",
+            "labels" : ["Connected" , "Disconnected" ],
+            "data" : [2, 2],
+            "color" : ["#e1ebff", "#5578ff"]
+            },
+            {
+            "name": "Cloud Account Risk Assessment",
+            "labels" : ["Failed" , "Warning" , "Not Available","Passed" ],
+            "data" : [7253, 36,681,1689],
+            "color" : ["#19a55a", "#c8cddc", "#f7d431", "#b9140f"]
+            }
+        ]
+    },
+    {
+        "Category":"CWPP Dashboard",
+        "widget" : [{
+            "name": "Top 5 Namespace Specific Alerts",
+            "labels" : [],
+            "data" : []
+            },
+            {
+            "name": "Workload Alerts",
+            "labels" : [],
+            "data" : []
+            }
+        ]
+    }
+]
