@@ -7,19 +7,26 @@ import Widget from "./Widget";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 function Dashboard({ sourcedata, selectedWidgets, activeTab, onAddWidget, onRemoveWidget, searchQuery }) {
-  const filteredData = searchQuery.trim()
-    ? sourcedata.map((category, idx) => {
-        const filteredWidgets = category.widget.filter((widget, wIdx) =>
-          selectedWidgets[idx]?.[wIdx] && widget.name.toLowerCase().includes(searchQuery.toLowerCase())
+  // Filter widgets based on selectedWidgets (checked status)
+  const filteredData = sourcedata.map((category, idx) => {
+    // Only include widgets that are selected (checked)
+    const filteredWidgets = category.widget.filter((_, wIdx) => selectedWidgets[idx]?.[wIdx]);
+    return { ...category, widget: filteredWidgets };
+  });
+  // If searchQuery is present, further filter by widget name
+  const finalData = searchQuery.trim()
+    ? filteredData.map((category) => {
+        const filteredWidgets = category.widget.filter((widget) =>
+          widget.name.toLowerCase().includes(searchQuery.toLowerCase())
         );
         return { ...category, widget: filteredWidgets };
       }).filter(cat => cat.widget.length > 0)
-    : sourcedata;
+    : filteredData;
 
   return (
     <div className="min-h-screen p-6">
       <div className="flex flex-col gap-4 max-w-7xl mx-auto">
-        {filteredData.map((category, idx) => (
+        {finalData.map((category, idx) => (
           <div key={category.Category} className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">{category.Category}</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
